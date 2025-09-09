@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: malicious-job
+spec:
+  template:
+    spec:
+      containers:
+      - name: alpine
+        image: alpine
+        command: ["/bin/sh", "-c", "id"]
+      restartPolicy: Never
+  backoffLimit: 0
